@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0a0a0c;
+  --color-obsidian: #12121a;
+  --color-deepslate: #1a1a2e;
+  --color-stone: #2a2a3e;
+  --color-cobble: #3a3a52;
+  --color-iron: #8888a0;
+  --color-quartz: #c8c8e0;
+  --color-diamond: #4af0e0;
+  --color-emerald: #2ecc71;
+  --color-redstone: #e74c3c;
+  --color-gold: #f1c40f;
+  --color-lapis: #3498db;
+  --color-amethyst: #9b59b6;
+  --color-netherite: #4a3728;
+
+  --font-display: "Anybody", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@font-face {
+  font-family: "Anybody";
+  src: url("https://fonts.googleapis.com/css2?family=Anybody:wght@400;600;800;900&display=swap");
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-quartz);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-diamond) 30%, transparent);
+    color: white;
+  }
+}
+
+/* Pixelated image rendering for MC heads */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Glow effects */
+.glow-diamond {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-diamond) 25%, transparent),
+    0 0 60px color-mix(in srgb, var(--color-diamond) 10%, transparent);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-emerald) 25%, transparent);
+}
+
+.glow-redstone {
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-redstone) 25%, transparent);
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Grid background pattern */
+.grid-bg {
+  background-image: linear-gradient(
+      color-mix(in srgb, var(--color-stone) 30%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-stone) 30%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 40px 40px;
+}
+
+/* Stat card hover effect */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Pulse animation for online indicator */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.pulse-online::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-emerald);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Leaderboard bar animation */
+@keyframes bar-grow {
+  from {
+    width: 0%;
+  }
+}
+
+.bar-animated {
+  animation: bar-grow 0.8s ease-out forwards;
+}
+
+/* Staggered fade in */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+  opacity: 0;
+}
