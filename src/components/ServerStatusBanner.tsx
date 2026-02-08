@@ -26,8 +26,12 @@ export function ServerStatusBanner() {
 
   if (!status && !error) {
     return (
-      <div className="rounded-2xl bg-obsidian/60 backdrop-blur-sm border border-stone/40 p-6 animate-pulse">
-        <div className="h-6 w-48 bg-stone/30 rounded" />
+      <div className="rounded-xl bg-gradient-to-br from-obsidian to-deepslate border border-stone/30 p-5 animate-pulse">
+        <div className="flex items-center gap-4">
+          <div className="w-2.5 h-2.5 rounded-full bg-stone/30" />
+          <div className="h-4 w-32 bg-stone/20 rounded" />
+          <div className="h-4 w-20 bg-stone/20 rounded ml-auto" />
+        </div>
       </div>
     );
   }
@@ -42,109 +46,114 @@ export function ServerStatusBanner() {
 
   return (
     <div
-      className={`relative rounded-2xl backdrop-blur-sm border p-6 overflow-hidden transition-colors ${
+      className={`rounded-xl border backdrop-blur-sm transition-all duration-500 ${
         isOnline
-          ? "bg-obsidian/60 border-emerald/20"
-          : "bg-obsidian/60 border-redstone/20"
+          ? "bg-gradient-to-br from-obsidian/90 to-deepslate/90 border-stone/30 shadow-lg shadow-emerald/5"
+          : "bg-gradient-to-br from-obsidian/90 to-deepslate/90 border-redstone/40 shadow-lg shadow-redstone/5"
       }`}
     >
-      {/* Subtle gradient accent */}
-      <div
-        className={`absolute inset-0 opacity-5 ${
-          isOnline
-            ? "bg-gradient-to-br from-emerald to-transparent"
-            : "bg-gradient-to-br from-redstone to-transparent"
-        }`}
-      />
-
-      <div className="relative z-10 flex flex-wrap items-center gap-6">
-        {/* Online/Offline indicator */}
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <div
-              className={`w-3 h-3 rounded-full ${
-                isOnline ? "bg-emerald pulse-online" : "bg-redstone"
-              }`}
-            />
-          </div>
-          <span
-            className={`font-display font-bold text-lg tracking-tight ${
-              isOnline ? "text-emerald" : "text-redstone"
-            }`}
-          >
-            {isOnline ? "ONLINE" : "OFFLINE"}
-          </span>
-        </div>
-
-        {/* Divider */}
-        <div className="w-px h-8 bg-stone/40 hidden sm:block" />
-
-        {/* Player count */}
-        {isOnline && status && (
-          <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-iron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-            <span className="font-mono text-sm text-quartz">
-              <span className="text-white font-semibold">{status.players.online}</span>
-              <span className="text-iron">/{status.players.max}</span>
-            </span>
-          </div>
-        )}
-
-        {/* Version */}
-        {isOnline && status && (
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono px-2 py-1 rounded-md bg-stone/30 text-iron">
-              {status.version}
-            </span>
-          </div>
-        )}
-
-        {/* TPS */}
-        {status?.tps != null && (
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-iron">TPS</span>
-            <span className={`font-mono font-semibold text-sm ${tpsColor}`}>
-              {status.tps.toFixed(1)}
-            </span>
-          </div>
-        )}
-
-        {/* Server IP (right aligned) */}
-        <div className="ml-auto">
-          <code className="text-xs font-mono px-3 py-1.5 rounded-lg bg-deepslate border border-stone/30 text-diamond select-all cursor-pointer hover:border-diamond/30 transition-colors">
-            {process.env.NEXT_PUBLIC_SERVER_IP || "localhost"}
-          </code>
-        </div>
-      </div>
-
-      {/* Online players list */}
-      {isOnline && status && status.players.list.length > 0 && (
-        <div className="relative z-10 mt-4 pt-4 border-t border-stone/20">
-          <div className="flex flex-wrap gap-2">
-            {status.players.list.map((player) => (
+      <div className="p-5">
+        <div className="flex flex-wrap items-center gap-5 text-sm">
+          <div className="flex items-center gap-2.5">
+            <div className="relative">
               <div
-                key={player.uuid}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-deepslate/60 border border-stone/20"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`https://mc-heads.net/avatar/${player.uuid}/24`}
-                  alt={player.name}
-                  width={16}
-                  height={16}
-                  className="pixelated rounded-sm"
-                />
-                <span className="text-sm text-quartz">{player.name}</span>
+                className={`w-2.5 h-2.5 rounded-full ${
+                  isOnline ? "bg-emerald" : "bg-redstone"
+                }`}
+              />
+              {isOnline && (
+                <div className="absolute inset-0 w-2.5 h-2.5 rounded-full bg-emerald animate-ping opacity-40" />
+              )}
+            </div>
+            <span
+              className={`font-semibold tracking-wide ${
+                isOnline ? "text-emerald" : "text-redstone"
+              }`}
+            >
+              {isOnline ? "Online" : "Offline"}
+            </span>
+          </div>
+
+          {isOnline && status && (
+            <>
+              <div className="w-px h-5 bg-stone/30" />
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-iron/60 uppercase tracking-wider">
+                  Players
+                </span>
+                <span className="font-mono text-base font-semibold text-white tabular-nums">
+                  {status.players.online}
+                </span>
+                <span className="text-iron/60">/</span>
+                <span className="font-mono text-sm text-iron/80 tabular-nums">
+                  {status.players.max}
+                </span>
               </div>
-            ))}
+
+              <div className="px-2.5 py-1 rounded-md bg-deepslate/80 border border-stone/20">
+                <span className="font-mono text-xs text-iron/90">
+                  {status.version}
+                </span>
+              </div>
+            </>
+          )}
+
+          {status?.tps != null && (
+            <>
+              <div className="w-px h-5 bg-stone/30" />
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-iron/60 uppercase tracking-wider">
+                  TPS
+                </span>
+                <span className={`font-mono text-base font-bold tabular-nums ${tpsColor}`}>
+                  {status.tps.toFixed(1)}
+                </span>
+              </div>
+            </>
+          )}
+
+          <div className="ml-auto">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-deepslate/60 border border-diamond/20 hover:border-diamond/40 transition-colors group">
+              <div className="w-1.5 h-1.5 rounded-full bg-diamond/60 group-hover:bg-diamond transition-colors" />
+              <code className="text-xs font-mono text-diamond/90 group-hover:text-diamond transition-colors select-all">
+                {process.env.NEXT_PUBLIC_SERVER_IP || "localhost"}
+              </code>
+            </div>
           </div>
         </div>
-      )}
+
+        {isOnline && status && status.players.list.length > 0 && (
+          <div className="mt-4 pt-4 border-t border-stone/15">
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="text-[10px] uppercase tracking-widest text-iron/50 font-medium">
+                Online Now
+              </span>
+              <div className="flex-1 h-px bg-gradient-to-r from-stone/20 to-transparent" />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {status.players.list.map((player) => (
+                <div
+                  key={player.uuid}
+                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-deepslate/60 border border-stone/20 hover:border-stone/40 transition-colors group"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`https://mc-heads.net/avatar/${player.uuid}/20`}
+                    alt={player.name}
+                    width={16}
+                    height={16}
+                    className="pixelated rounded group-hover:scale-110 transition-transform"
+                  />
+                  <span className="text-quartz/90 text-xs font-medium group-hover:text-white transition-colors">
+                    {player.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

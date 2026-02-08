@@ -6,87 +6,60 @@ const serverName = process.env.NEXT_PUBLIC_SERVER_NAME || "MC Server";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen grid-bg">
-      {/* Hero / Header */}
-      <header className="relative pt-12 pb-8 px-6">
-        <div className="max-w-7xl mx-auto">
-          {/* Title */}
-          <div className="mb-8">
-            <h1 className="font-display font-black text-4xl md:text-5xl lg:text-6xl tracking-tight">
-              <span className="text-white">{serverName}</span>
-              <span className="text-diamond ml-3 opacity-80">STATS</span>
+    <main className="min-h-screen">
+      <header className="relative pt-16 pb-8 px-6 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-deepslate/40 to-transparent pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative">
+          <div className="inline-flex items-baseline gap-3 mb-6">
+            <h1 className="font-bold text-4xl text-white tracking-tight">
+              {serverName}
             </h1>
-            <p className="mt-2 text-iron text-sm font-mono">
-              Real-time player statistics and leaderboards
-            </p>
+            <span className="text-iron font-medium text-lg tracking-wide">
+              / stats
+            </span>
           </div>
 
-          {/* Server status */}
           <ServerStatusBanner />
         </div>
       </header>
 
-      {/* Main content */}
       <div className="px-6 pb-16">
-        <div className="max-w-7xl mx-auto space-y-12">
-          {/* Leaderboards section */}
+        <div className="max-w-6xl mx-auto space-y-12">
           <section>
-            <SectionHeader
-              title="Leaderboards"
-              subtitle="Who's on top?"
-              icon="🏆"
-            />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-stone/40 to-transparent" />
+              <h2 className="font-semibold text-xs uppercase tracking-widest text-iron/80 px-4">
+                Leaderboards
+              </h2>
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-stone/40 to-transparent" />
+            </div>
             <Leaderboards />
           </section>
 
-          {/* Players section */}
           <section>
-            <SectionHeader
-              title="Players"
-              subtitle="Everyone who has joined"
-              icon="👥"
-            />
+            <div className="flex items-center gap-3 mb-5">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-stone/40 to-transparent" />
+              <h2 className="font-semibold text-xs uppercase tracking-widest text-iron/80 px-4">
+                All Players
+              </h2>
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-stone/40 to-transparent" />
+            </div>
             <PlayerGrid />
           </section>
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="border-t border-stone/20 py-6 px-6">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <p className="text-xs text-cobble font-mono">
-            Stats update every 60 seconds
+      <footer className="relative mt-12 border-t border-stone/20 py-6 px-6">
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian/60 to-transparent pointer-events-none" />
+        <div className="max-w-6xl mx-auto relative flex items-center justify-between">
+          <p className="text-xs text-cobble/60 font-mono">
+            <span className="text-diamond/40">●</span> Live data · updates every 60s
           </p>
-          <p className="text-xs text-cobble">
-            Powered by{" "}
-            <span className="text-iron">PaperMC</span>
-            {" · "}
-            <span className="text-iron">Next.js</span>
-          </p>
+          <div className="text-xs text-cobble/40 font-mono">
+            {new Date().getFullYear()}
+          </div>
         </div>
       </footer>
     </main>
-  );
-}
-
-function SectionHeader({
-  title,
-  subtitle,
-  icon,
-}: {
-  title: string;
-  subtitle: string;
-  icon: string;
-}) {
-  return (
-    <div className="flex items-end gap-3 mb-6">
-      <span className="text-2xl">{icon}</span>
-      <div>
-        <h2 className="font-display font-bold text-xl text-white tracking-tight">
-          {title}
-        </h2>
-        <p className="text-xs text-iron font-mono">{subtitle}</p>
-      </div>
-    </div>
   );
 }

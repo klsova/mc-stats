@@ -35,92 +35,101 @@ export function PlayerCard({ player, rank }: PlayerCardProps) {
   return (
     <Link
       href={`/players/${player.uuid}`}
-      className="stat-card group block rounded-xl bg-obsidian/60 backdrop-blur-sm border border-stone/30 p-5 hover:border-diamond/20 transition-all"
-      style={{ animationDelay: `${rank * 60}ms` }}
+      className="group block rounded-xl bg-gradient-to-br from-obsidian to-obsidian/60 border border-stone/20 p-5 hover:border-diamond/30 transition-all duration-300 hover:shadow-lg hover:shadow-diamond/5 card-shine relative"
     >
       <div className="flex items-start gap-4">
-        {/* Player head */}
         <div className="relative shrink-0">
-          <div className="w-14 h-14 rounded-lg overflow-hidden bg-deepslate border border-stone/30 group-hover:border-diamond/20 transition-colors">
+          <div className="w-12 h-12 rounded-lg overflow-hidden bg-deepslate border border-stone/40 ring-2 ring-transparent group-hover:ring-diamond/20 transition-all duration-300">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`https://mc-heads.net/avatar/${player.uuid}/56`}
+              src={`https://mc-heads.net/avatar/${player.uuid}/48`}
               alt={player.name}
-              width={56}
-              height={56}
-              className="pixelated"
+              width={48}
+              height={48}
+              className="pixelated group-hover:scale-110 transition-transform duration-300"
             />
           </div>
-          {/* Rank badge */}
-          <div
-            className={`absolute -top-2 -left-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-              rank === 0
-                ? "bg-gold text-void"
-                : rank === 1
-                  ? "bg-iron text-void"
-                  : rank === 2
-                    ? "bg-netherite text-quartz"
-                    : "bg-stone text-iron"
-            }`}
-          >
-            {rank + 1}
+          {rank < 3 && (
+            <div
+              className={`absolute -top-2 -right-2 w-6 h-6 rounded-md flex items-center justify-center text-[11px] font-bold shadow-lg ${
+                rank === 0
+                  ? "bg-gradient-to-br from-gold to-yellow-600 text-void"
+                  : rank === 1
+                    ? "bg-gradient-to-br from-iron to-gray-400 text-void"
+                    : "bg-gradient-to-br from-amber-700 to-amber-900 text-quartz"
+              }`}
+            >
+              #{rank + 1}
+            </div>
+          )}
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-white text-base truncate group-hover:text-diamond transition-colors duration-300">
+            {player.name}
+          </h3>
+          <div className="flex items-center gap-2 mt-0.5">
+            <div className="w-1 h-1 rounded-full bg-emerald/60" />
+            <p className="text-xs font-mono text-iron/80">
+              {formatPlaytime(player.playtime)} played
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-stone/10">
+        <div className="space-y-2">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-lg font-semibold text-white tabular-nums">
+              {formatNumber(player.mobKills)}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-cobble/70">
+              kills
+            </span>
+          </div>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-lg font-semibold text-white tabular-nums">
+              {formatNumber(player.deaths)}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-cobble/70">
+              deaths
+            </span>
           </div>
         </div>
 
-        {/* Info */}
-        <div className="flex-1 min-w-0">
-          <h3 className="font-display font-bold text-white text-lg truncate group-hover:text-diamond transition-colors">
-            {player.name}
-          </h3>
-          <p className="text-xs font-mono text-iron mt-0.5">
-            {formatPlaytime(player.playtime)} played
-          </p>
+        <div className="space-y-2">
+          <div className="flex items-baseline gap-1.5">
+            <span className={`text-lg font-semibold tabular-nums ${
+              parseFloat(kdr) >= 2 ? 'text-emerald' :
+              parseFloat(kdr) >= 1 ? 'text-diamond' : 'text-white'
+            }`}>
+              {kdr}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-cobble/70">
+              k/d
+            </span>
+          </div>
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-lg font-semibold text-white tabular-nums">
+              {formatNumber(player.blocksMined)}
+            </span>
+            <span className="text-[10px] uppercase tracking-wider text-cobble/70">
+              mined
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* Quick stats grid */}
-      <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-stone/20">
-        <QuickStat label="Kills" value={formatNumber(player.mobKills)} icon="⚔️" />
-        <QuickStat label="Deaths" value={formatNumber(player.deaths)} icon="💀" />
-        <QuickStat label="K/D" value={kdr} icon="📊" />
-      </div>
-
-      {/* Secondary stats */}
-      <div className="grid grid-cols-2 gap-3 mt-3">
-        <QuickStat
-          label="Mined"
-          value={formatNumber(player.blocksMined)}
-          icon="⛏"
-        />
-        <QuickStat
-          label="Distance"
-          value={formatDistance(player.distanceWalked)}
-          icon="🏃"
-        />
+      <div className="mt-3 pt-3 border-t border-stone/10">
+        <div className="flex items-center gap-1.5 text-xs">
+          <span className="text-cobble/60">traveled</span>
+          <div className="flex-1 h-px bg-stone/10" />
+          <span className="font-mono font-medium text-quartz/90">
+            {formatDistance(player.distanceWalked)}
+          </span>
+        </div>
       </div>
     </Link>
-  );
-}
-
-function QuickStat({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value: string;
-  icon: string;
-}) {
-  return (
-    <div className="text-center">
-      <span className="text-xs block">{icon}</span>
-      <span className="font-mono text-sm text-white font-semibold block">
-        {value}
-      </span>
-      <span className="text-[10px] text-iron uppercase tracking-wider">
-        {label}
-      </span>
-    </div>
   );
 }
 
